@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Franco Romero — Software Engineer</title>
-    <meta name="description" content="Franco Romero — Software Engineer. Full-stack platform engineering and Flutter mobile development, based in Córdoba, Argentina." />
+    <meta name="description" content="Franco Romero, full-stack software engineer in Córdoba, Argentina. Main contributor to PUSH, a subscription fitness and dance platform for iOS, Android and web." />
     <link rel="canonical" href="https://francoromero.vercel.app/" />
 
     <!-- Open Graph — LinkedIn, WhatsApp, Slack, Telegram, Discord. -->
@@ -15,15 +15,15 @@
     <meta property="og:title" content="Franco Romero — Software Engineer" />
     <meta
       property="og:description"
-      content="Full-stack platform engineering and financial systems, with a background in cross-platform mobile development. Based in Córdoba, Argentina."
+      content="Main contributor to PUSH, a subscription fitness and dance platform. Payments, access control and data integrity. Based in Córdoba, Argentina."
     />
-    <meta property="og:image" content="https://francoromero.vercel.app/og-cover.png" />
+    <meta property="og:image" content="https://francoromero.vercel.app/og-sierras.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Franco Romero, Software Engineer — I build the parts of a product that have to be correct, not just done."
+      content="Franco Romero, software engineer, over a photo of grassland in the Córdoba hills: I build the parts of a product that have to be correct, not just done."
     />
 
     <!-- Twitter / X falls back to Open Graph for anything omitted here. -->
@@ -31,295 +31,219 @@
     <meta name="twitter:title" content="Franco Romero — Software Engineer" />
     <meta
       name="twitter:description"
-      content="Full-stack platform engineering and financial systems, with a background in cross-platform mobile development. Based in Córdoba, Argentina."
+      content="Main contributor to PUSH, a subscription fitness and dance platform. Payments, access control and data integrity. Based in Córdoba, Argentina."
     />
-    <meta name="twitter:image" content="https://francoromero.vercel.app/og-cover.png" />
+    <meta name="twitter:image" content="https://francoromero.vercel.app/og-sierras.png" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/photos/sierras-pastizal.jpg" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="noise-overlay" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <nav class="nav">
-        <a href="#top" class="nav__mark">FR</a>
+    <header class="hero" id="top">
+      <img
+        class="hero__photo"
+        src="/photos/sierras-pastizal.jpg"
+        alt="Golden grassland under a wide blue sky in the Córdoba hills"
+        width="1440"
+        height="1440"
+        fetchpriority="high"
+      />
+      <nav class="nav" aria-label="Main">
+        <a href="#top" class="nav__mark">Franco Romero</a>
         <ul class="nav__links">
-          <li><a href="#work">Work</a></li>
+          <li><a href="#push">PUSH</a></li>
+          <li><a href="#work">Other work</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
+      <div class="hero__inner">
+        <p class="hero__name">Franco Romero, software engineer in Córdoba, Argentina</p>
+        <h1 class="hero__title">I build the parts of a product that have to be correct, not just done.</h1>
+        <p class="hero__lede">
+          Payments, access and the data behind them. Right now that means PUSH, a
+          subscription fitness and dance platform where I own the backend and ship
+          features in the app and on the website.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#push">See my work on PUSH</a>
+          <a class="btn btn--outline-light" href="https://www.linkedin.com/in/francoromerodev/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
     </header>
 
-    <main id="top">
-      <section class="hero">
-        <div class="hero__inner">
-          <p class="hero__name">Franco Romero</p>
-          <p class="eyebrow">Software Engineer — Córdoba, Argentina</p>
-          <h1 class="hero__title">
-            I build the parts of a product that have<br />
-            to be <em>correct</em>, not just <em>done</em>.
-          </h1>
-          <p class="hero__lede">
-            Full-stack platform engineering and financial systems, with a background in
-            cross-platform mobile development. I care most about the unglamorous work —
-            data integrity, shared calculation logic, atomic transactions — that decides
-            whether a product can be trusted once real money or real users depend on it.
+    <main id="main">
+      <section id="push" class="section push">
+        <div class="push__intro">
+          <h2>PUSH</h2>
+          <p class="push__lede">
+            A fitness and dance platform by subscription, for iOS, Android and the web. I
+            am its main contributor: I designed the database, built the billing and run the
+            backend in production.
           </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#work">See recent work</a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/francoromerodev/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          </div>
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Backend and infrastructure owner, full-stack developer</dd></div>
+            <div><dt>With</dt><dd>JRC Studio, since September 2026</dd></div>
+            <div><dt>Scope</dt><dd>More than 100 tickets across database, server, app, website and staff tools</dd></div>
+            <div><dt>Built with</dt><dd>Supabase, PostgreSQL, Deno, React Native, Next.js, Mercado Pago, Sanity, Mux</dd></div>
+          </dl>
+          <a class="link" href="https://pushbylaurita.com" target="_blank" rel="noopener">Visit pushbylaurita.com</a>
         </div>
-        <div class="hero__meta">
-          <div class="hero__meta-row">
-            <span class="mono">01</span>
-            <span>Full-stack &amp; platform engineering</span>
-          </div>
-          <div class="hero__meta-row">
-            <span class="mono">02</span>
-            <span>Flutter · iOS &amp; Android</span>
-          </div>
-          <div class="hero__meta-row">
-            <span class="mono">03</span>
-            <span>Financial &amp; payments systems</span>
-          </div>
+
+        <div class="push__work">
+          <article>
+            <h3>Billing that repairs itself</h3>
+            <p>
+              Recurring payments on Mercado Pago, by card or account, monthly or annual,
+              with a free trial. Providers lose notifications, so a daily job re-reads every
+              live subscription and corrects the database.
+            </p>
+          </article>
+          <article>
+            <h3>The cases nobody wants to handle</h3>
+            <p>
+              Failed charges, grace periods, refunds, chargebacks, paying again and
+              protection against double charges. Cancelled members keep what they paid for
+              until the period ends.
+            </p>
+          </article>
+          <article>
+            <h3>Access decided in the database</h3>
+            <p>
+              Row-level security on every table, denied by default. Only locked-down server
+              functions can write money, access or points, and video plays only with a
+              signed token tied to active access.
+            </p>
+          </article>
+          <article>
+            <h3>Points that count once</h3>
+            <p>
+              Streaks, bonuses and rewards are calculated on the server. Eight simultaneous
+              completions of one class leave a single entry, and a concurrency test proves it.
+            </p>
+          </article>
+          <article>
+            <h3>One account, from app to web and back</h3>
+            <p>
+              Members pay on the website and return to the app already signed in, through
+              one-time links. I also built app screens from the approved designs, from home
+              and player to rewards and profile.
+            </p>
+          </article>
+          <article>
+            <h3>Tools for the people who run it</h3>
+            <p>
+              A staff area inside the CMS to resolve redemptions, block access, review
+              payment alerts and edit points rules, with a record of every change.
+            </p>
+          </article>
+        </div>
+        <p class="push__checks">
+          Every pull request rebuilds the database from more than 50 migrations, then runs
+          640+ database assertions and 650+ server tests.
+        </p>
+      </section>
+
+      <section id="work" class="section work">
+        <h2>Other work</h2>
+        <div class="work__list">
+          <article>
+            <h3>Affiliate marketing platform</h3>
+            <p class="work__stack">Next.js, PostgreSQL, Prisma, Stripe Connect</p>
+            <p>
+              An admin console and a partner portal for an iGaming operator. I moved it from
+              spreadsheets to PostgreSQL and closed security gaps found on the way.
+            </p>
+            <p>
+              Cost, payout and margin now come from one calculation on the server, so staff
+              and partners see the same numbers. Payouts run on Stripe Connect, from period
+              close to bank transfer, and partners connect their own accounts.
+            </p>
+          </article>
+          <article>
+            <h3>Happy Camper</h3>
+            <p class="work__stack">Flutter, Bloc, Supabase, Hive</p>
+            <p>
+              A mobile app to discover campsites across Argentina. On a two-month contract, I
+              built the map search and a remote search that finds campsites outside the area
+              saved on the phone.
+            </p>
+            <p>
+              Without signal it keeps working with local results. I also localized the app
+              into Spanish and English.
+            </p>
+          </article>
         </div>
       </section>
 
-      <section id="work" class="section">
-        <div class="section__head">
-          <p class="eyebrow">Selected work</p>
-          <h2>Three very different kinds of software.</h2>
-        </div>
-
-        <article class="project reveal">
-          <div class="project__index mono">01</div>
-          <div class="project__body">
-            <p class="project__tag mono">Backend &amp; platform · Supabase, Mercado Pago, React Native, Next.js</p>
-            <h3>A subscription streaming app where the server owns money, access and points</h3>
-            <p>
-              Backend and infrastructure owner for a dance and fitness streaming app on
-              iOS, Android and the web, built at JRC Studio. A React Native app and a
-              Next.js site on top of Supabase, with Sanity for content, Mux for video and
-              Mercado Pago for recurring billing. The rule I held from the first
-              migration: the client never decides anything that touches money, access or
-              points.
-            </p>
-            <ul class="project__points">
-              <li>
-                Designed the data model with row-level security on every table, explicit
-                column grants and deny-by-default. Payments, access and points are written
-                only by locked-down database functions and server-side Edge Functions,
-                never by the app.
-              </li>
-              <li>
-                Built recurring billing on Mercado Pago end to end: card and account
-                checkout, monthly and annual plans, a 3-day free trial on both payment
-                paths, and a signed, idempotent webhook driving the subscription state
-                machine. Cancelled members keep access until the period they paid for
-                ends.
-              </li>
-              <li>
-                Added a daily reconciliation job that re-reads every live subscription from
-                Mercado Pago and repairs the database, because providers lose
-                notifications. It also recovers a trial that started but never got its
-                confirmation.
-              </li>
-              <li>
-                Built server-side points and rewards under anti-abuse rules, with atomic
-                redemptions and locks proven by concurrency tests: eight simultaneous
-                completions produce exactly one ledger entry. Progress, history and active
-                days are computed in the database, not on the phone.
-              </li>
-              <li>
-                Stood up production from zero: separate environments, real transactional
-                email for password recovery verified on a device, and CI that applies every
-                migration to a clean database and runs 147 database tests and 320+ function
-                tests on each pull request.
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div class="project__index mono">02</div>
-          <div class="project__body">
-            <p class="project__tag mono">Full-stack platform · Next.js, PostgreSQL, Stripe</p>
-            <h3>Rebuilding an affiliate marketing platform on real financial rails</h3>
-            <p>
-              Led a ground-up rebuild of a two-app affiliate marketing platform for a
-              sports betting / iGaming business — an internal admin console and a
-              partner-facing portal, both reading from one shared source of truth.
-            </p>
-            <ul class="project__points">
-              <li>
-                Migrated the system off a fragile, spreadsheet-backed data layer onto
-                PostgreSQL, closing real security gaps (hardcoded credentials, missing
-                authentication) in the process.
-              </li>
-              <li>
-                Designed a canonical financial calculation kernel shared by both apps, so
-                margin and earnings math can never silently drift between what staff sees
-                and what a partner sees.
-              </li>
-              <li>
-                Shipped a live Stripe Connect payout workflow — performance entry, period
-                close, approval, and real bank transfers — then built self-service
-                onboarding so partners connect their own Stripe account directly, no
-                staff hand-off required.
-              </li>
-              <li>
-                Rebuilt partner-facing account management, brand requests, and real-time
-                performance reporting end to end.
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div class="project__index mono">03</div>
-          <div class="project__body">
-            <p class="project__tag mono">Mobile · Flutter, Supabase, iOS &amp; Android</p>
-            <h3>Happy Camper — a campsite discovery product, from schema to paywall</h3>
-            <p>
-              Built a Flutter application for discovering and exploring campsites across
-              Argentina, on contract for a client. I owned the whole vertical slice: the
-              database and its migrations, the domain model, the map, and the paid tier
-              on top of it.
-            </p>
-            <ul class="project__points">
-              <li>
-                Structured the app on a strict clean-architecture split — domain, data and
-                feature layers — with dependency injection and Bloc for state, so the
-                business rules never depend on Flutter or on Supabase.
-              </li>
-              <li>
-                Designed the Supabase backend across three migrations, one of them a
-                dedicated security pass that tightened access rules on the initial model
-                rather than leaving them to be discovered later.
-              </li>
-              <li>
-                Built an interactive map over the full campsite catalogue with clustered
-                markers, backed by a normalisation layer for inconsistent source data and
-                local caching so the app stays useful with no signal — which is exactly
-                where you are when you're looking for a campsite.
-              </li>
-              <li>
-                Shipped the parts that make it a product rather than a demo: B2C
-                subscriptions and a paywall, a recommendation engine, a gamification layer
-                of ranks and photo-based rewards, and full Spanish and English
-                localisation.
-              </li>
-            </ul>
-          </div>
-        </article>
-      </section>
-
-      <section id="about" class="section section--about">
-        <div class="section__head">
-          <p class="eyebrow">About</p>
-          <h2>How I actually work.</h2>
-        </div>
-        <div class="about__grid">
+      <section id="about" class="section about">
+        <figure class="about__photo">
+          <img
+            src="/photos/sierras-granito.jpg"
+            alt="Granite rocks and tufts of grass on a high plateau, with a distant peak"
+            width="1440"
+            height="1440"
+            loading="lazy"
+          />
+          <figcaption>The sierras of Córdoba.</figcaption>
+        </figure>
+        <div class="about__body">
+          <h2>Before software, I ran a butcher shop.</h2>
           <p class="about__lede">
-            I move between mobile and full-stack platform work, but the throughline is
-            the same: I'd rather spend an extra day on data integrity and a shared
-            source of truth than ship something that's "probably correct." When a
-            product touches real payouts, real user accounts, or real production data,
-            that difference is the whole job.
+            For seven years I managed suppliers, stock, staff and taxes, and closed the till
+            every day. The numbers had to add up.
           </p>
           <p>
-            Most recently that's meant owning the backend of a subscription product —
-            billing that survives lost provider notifications, access rules enforced in
-            the database, every change shipped as a tested migration — and, before that,
-            rebuilding a financial platform's backbone around a canonical calculation
-            model shared across two apps. Building in Flutter taught me to care just as
-            much about what a user experiences in the moment: responsive UI, clean
-            architecture, and the kind of state management that doesn't fall over under
-            real usage.
+            That is still how I work. I would rather spend an extra day on one source of
+            truth than ship something that is probably correct. I use AI agents every day to
+            move faster, and I rely on tests and review to decide what is ready.
           </p>
+          <p>
+            Away from the keyboard, I run trails in the sierras around Córdoba.
+          </p>
+          <dl class="facts facts--skills">
+            <div><dt>Backend and data</dt><dd>TypeScript, Node.js, PostgreSQL, Prisma, Supabase, Deno</dd></div>
+            <div><dt>Payments</dt><dd>Mercado Pago subscriptions, Stripe Connect, webhooks, reconciliation</dd></div>
+            <div><dt>Web and mobile</dt><dd>React, Next.js, React Native, Flutter</dd></div>
+            <div><dt>Quality</dt><dd>pgTAP, Playwright, GitHub Actions, PostHog</dd></div>
+          </dl>
         </div>
       </section>
 
-      <section id="skills" class="section">
-        <div class="section__head">
-          <p class="eyebrow">Skills</p>
-          <h2>Toolbox.</h2>
-        </div>
-        <div class="skills">
-          <div class="skills__group">
-            <h3 class="mono">Platform &amp; Backend</h3>
-            <ul>
-              <li>TypeScript</li>
-              <li>Next.js / React</li>
-              <li>PostgreSQL &amp; Prisma</li>
-              <li>Supabase: RLS, Edge Functions, pg_cron</li>
-              <li>Stripe Connect &amp; Mercado Pago subscriptions</li>
-              <li>REST API design</li>
-              <li>Auth &amp; access control</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3 class="mono">Mobile</h3>
-            <ul>
-              <li>Flutter / Dart</li>
-              <li>iOS &amp; Android</li>
-              <li>Provider / Riverpod / Bloc</li>
-              <li>Clean architecture</li>
-              <li>Third-party SDK integration</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3 class="mono">Practice</h3>
-            <ul>
-              <li>Data integrity &amp; validation</li>
-              <li>Atomic transactions</li>
-              <li>Financial / canonical data models</li>
-              <li>Payment webhooks &amp; reconciliation</li>
-              <li>Test-first migrations (pgTAP)</li>
-              <li>Agile collaboration</li>
-              <li>Production troubleshooting</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" class="section section--contact">
+      <section id="contact" class="contact">
+        <img
+          class="contact__photo"
+          src="/photos/sierras-quebrada.jpg"
+          alt="Rugged ridges and a deep valley in the Córdoba hills under a clear sky"
+          width="1440"
+          height="753"
+          loading="lazy"
+        />
         <div class="contact__inner">
-          <p class="eyebrow">Get in touch</p>
           <h2>Let's build something that has to be right.</h2>
-          <p class="contact__lede">
-            Based in Córdoba, Argentina. Open to conversations about full-stack,
-            platform, and mobile engineering work.
-          </p>
+          <p>I am in Córdoba, Argentina, and open to remote or on-site roles.</p>
           <div class="contact__actions">
-            <a class="btn btn--primary" href="mailto:francoromerocba98@gmail.com">Email me</a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/francoromerodev/" target="_blank" rel="noopener">
-              LinkedIn ↗
-            </a>
+            <a class="btn btn--light" href="mailto:francoromerocba98@gmail.com">Email me</a>
+            <a class="btn btn--outline-light" href="https://www.linkedin.com/in/francoromerodev/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn--outline-light" href="https://github.com/francoromerodev" target="_blank" rel="noopener">GitHub</a>
           </div>
-          <a class="contact__email mono" href="mailto:francoromerocba98@gmail.com">
-            francoromerocba98@gmail.com
-          </a>
+          <a class="contact__email" href="mailto:francoromerocba98@gmail.com">francoromerocba98@gmail.com</a>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Franco Romero — Córdoba, Argentina</p>
+      <p>Franco Romero, Córdoba, Argentina. Photos are my own.</p>
     </footer>
 
-    <script type="module" src="/main.js"></script>
   </body>
 </html>

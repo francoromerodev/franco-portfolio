@@ -6,17 +6,17 @@ Personal portfolio of Franco Romero, a software engineer working on full-stack p
 
 ## What's on the site
 
-- **Selected work.** Write-ups of three projects: a subscription streaming app on Supabase and Mercado Pago, an affiliate marketing platform rebuilt on PostgreSQL and Stripe Connect, and a Flutter campsite discovery app.
-- **About.** How I approach data integrity and production work.
-- **Skills and contact.** The tools I use and how to reach me.
+- **PUSH.** The lead case study: a subscription fitness and dance platform on Supabase, React Native, Next.js and Mercado Pago.
+- **Other work.** An affiliate marketing platform on PostgreSQL and Stripe Connect, and a Flutter campsite discovery app.
+- **About and contact.** My background, the tools I use and how to reach me.
 
 ## Stack
 
-The site is plain HTML, CSS, and JavaScript, built with [Vite](https://vite.dev) and deployed on Vercel. It has no framework and no runtime dependencies, because a static one-page site doesn't need them.
+The site is plain HTML and CSS, built with [Vite](https://vite.dev) and deployed on Vercel. It has no framework and no runtime dependencies, because a static one-page site doesn't need them.
 
 - Semantic HTML with a skip link and Open Graph / Twitter card metadata.
 - A single stylesheet with responsive layouts.
-- About 20 lines of JavaScript that reveal project cards on scroll with `IntersectionObserver`. Users who prefer reduced motion get no animation, and cards show immediately in browsers without `IntersectionObserver`.
+- Landscape photos of the Córdoba hills, taken by me.
 
 ## Running it locally
 
@@ -34,8 +34,7 @@ npm run preview   # serve the production build locally
 ```
 index.html      # all page content and metadata
 styles.css      # layout, typography, and theming
-main.js         # scroll-reveal behaviour
-public/         # favicon and social preview images
+public/         # favicon, social preview images and photos/
 ```
 
 ## Contact
