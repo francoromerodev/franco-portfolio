@@ -1,34 +1,27 @@
 /* ---------------------------------------------------------------------- */
-/* Tokens                                                                  */
+/* Tokens: colors taken from the photos of the Córdoba hills.             */
 /* ---------------------------------------------------------------------- */
 
 :root {
-  --bg: #0b0d10;
-  --bg-raised: #14171b;
-  --bg-raised-hover: #1a1e23;
-  --border: #262b31;
-  --border-soft: #1c2025;
+  --paper: #eef1f0;        /* cloud haze */
+  --paper-raised: #e2e8e5;
+  --ink: #1d2620;          /* shadowed grass, 14.2:1 on paper */
+  --ink-muted: #4c5750;    /* 7.0:1 on paper */
+  --rule: #c7cfca;
+  --sky: #2d5a86;          /* links, 6.6:1 on paper */
+  --straw: #c29a3b;        /* grassland gold, decoration only */
+  --straw-ink: #7a5916;    /* the same gold dark enough for text, 5.6:1 */
+  --night: #14202b;
 
-  --text: #ededea;
-  --text-muted: #a3a8ae;
-  /* 5.09:1 on --bg. The previous #6b7178 sat at 3.95:1 and failed AA on the
-     project indices and the footer line. */
-  --text-faint: #7d838b;
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-  --accent: #e8873a;
-  --accent-soft: rgba(232, 135, 58, 0.14);
-  --accent-text: #f4a563;
-
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  --content-width: 860px;
-  --wide-width: 1080px;
+  --wide: 1180px;
+  --gutter: clamp(20px, 4vw, 40px);
 }
 
 /* ---------------------------------------------------------------------- */
-/* Reset & base                                                           */
+/* Base                                                                    */
 /* ---------------------------------------------------------------------- */
 
 *,
@@ -41,59 +34,25 @@ html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 a {
   color: inherit;
-}
-
-/* The browser's default ring survives here (nothing sets outline: none), but
-   it isn't designed for this ground. Use the accent, which sits at 9.64:1. */
-:focus-visible {
-  outline: 2px solid var(--accent-text);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* Lets a keyboard user reach the content without tabbing the whole nav.
-   Off-screen until focused, then it slides in like any other control. */
-.skip-link {
-  position: absolute;
-  top: -64px;
-  left: 16px;
-  z-index: 100;
-  padding: 11px 20px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #171310;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: top 0.18s ease;
-}
-
-.skip-link:focus {
-  top: 16px;
 }
 
 ul {
@@ -102,522 +61,590 @@ ul {
   list-style: none;
 }
 
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.12;
   margin: 0;
+  font-family: var(--font-display);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-p {
-  margin: 0;
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-variation-settings: "wdth" 85;
 }
 
-.mono {
-  font-family: var(--font-mono);
+h3 {
+  font-size: 1.22rem;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
 }
 
-/* Faint grain so the flat dark background doesn't read as inert */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
-/* ---------------------------------------------------------------------- */
-/* Header / nav                                                           */
-/* ---------------------------------------------------------------------- */
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(11, 13, 16, 0.72);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-soft);
+.hero :focus-visible,
+.contact :focus-visible {
+  outline-color: #fff;
 }
 
-.nav {
-  max-width: var(--wide-width);
-  margin: 0 auto;
-  padding: 18px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav__mark {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+.skip-link {
+  position: absolute;
+  top: -64px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 600;
   text-decoration: none;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 6px 12px;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: top 0.18s ease;
 }
 
-.nav__mark:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
-}
-
-.nav__links {
-  display: flex;
-  gap: 28px;
-}
-
-.nav__links a {
-  text-decoration: none;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  transition: color 0.2s ease;
-}
-
-.nav__links a:hover {
-  color: var(--text);
+.skip-link:focus {
+  top: 16px;
 }
 
 /* ---------------------------------------------------------------------- */
-/* Shared section rhythm                                                  */
-/* ---------------------------------------------------------------------- */
-
-main {
-  position: relative;
-  z-index: 2;
-}
-
-.section {
-  max-width: var(--wide-width);
-  margin: 0 auto;
-  padding: 96px 32px;
-  border-top: 1px solid var(--border-soft);
-}
-
-.section__head {
-  margin-bottom: 56px;
-  max-width: 620px;
-}
-
-.section__head h2 {
-  font-size: clamp(1.75rem, 3vw, 2.4rem);
-  margin-top: 10px;
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin: 0;
-}
-
-/* ---------------------------------------------------------------------- */
-/* Hero                                                                    */
-/* ---------------------------------------------------------------------- */
-
-.hero {
-  max-width: var(--wide-width);
-  margin: 0 auto;
-  padding: 140px 32px 96px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 64px;
-}
-
-.hero__inner {
-  max-width: 760px;
-}
-
-/* Set as a masthead label rather than a heading: the accent stays reserved
-   for the italics in the title, and the mono ties it to the FR nav mark. */
-.hero__name {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text);
-  margin: 0 0 14px;
-}
-
-.hero__title {
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  margin-top: 20px;
-}
-
-.hero__title em {
-  font-style: italic;
-  color: var(--accent-text);
-}
-
-.hero__lede {
-  margin-top: 28px;
-  font-size: 1.08rem;
-  color: var(--text-muted);
-  max-width: 640px;
-}
-
-.hero__actions {
-  margin-top: 40px;
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.hero__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  border-top: 1px solid var(--border-soft);
-  padding-top: 32px;
-}
-
-.hero__meta-row {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.hero__meta-row .mono {
-  color: var(--text-faint);
-  font-size: 0.85rem;
-}
-
-@media (min-width: 860px) {
-  .hero {
-    grid-template-columns: 1.6fr 1fr;
-    align-items: end;
-  }
-  .hero__meta {
-    border-top: none;
-    padding-top: 0;
-    border-left: 1px solid var(--border-soft);
-    padding-left: 32px;
-  }
-}
-
-/* ---------------------------------------------------------------------- */
-/* Buttons                                                                 */
+/* Buttons and links                                                       */
 /* ---------------------------------------------------------------------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border-radius: 8px;
-  font-size: 0.92rem;
-  font-weight: 500;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.btn--primary {
-  background: var(--accent);
-  color: #191008;
+.btn--light {
+  background: #fff;
+  color: var(--ink);
 }
 
-.btn--primary:hover {
-  transform: translateY(-1px);
-  background: var(--accent-text);
+.btn--light:hover {
+  background: var(--paper-raised);
 }
 
-.btn--ghost {
-  border: 1px solid var(--border);
-  color: var(--text);
+.btn--outline-light {
+  border-color: rgba(255, 255, 255, 0.8);
+  color: #fff;
 }
 
-.btn--ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent-text);
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.btn--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--dark:hover {
+  background: #2c3830;
+}
+
+.link {
+  color: var(--sky);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.link:hover {
+  color: var(--ink);
 }
 
 /* ---------------------------------------------------------------------- */
-/* Projects                                                                */
+/* Hero: the grassland photo carries the page.                             */
 /* ---------------------------------------------------------------------- */
 
-.project {
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 24px;
-  padding: 40px 0;
-  border-top: 1px solid var(--border-soft);
-}
-
-.project:first-of-type {
-  border-top: none;
-}
-
-.project__index {
-  color: var(--text-faint);
-  font-size: 0.9rem;
-  padding-top: 4px;
-}
-
-.project__tag {
-  color: var(--accent-text);
-  font-size: 0.8rem;
-  letter-spacing: 0.03em;
-  margin-bottom: 12px;
-}
-
-.project__body h3 {
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-  margin-bottom: 14px;
-}
-
-.project__body > p {
-  color: var(--text-muted);
-  max-width: 680px;
-}
-
-.project__points {
-  margin-top: 20px;
+.hero {
+  position: relative;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 680px;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.project__points li {
-  position: relative;
-  padding-left: 22px;
-  color: var(--text-muted);
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  animation: settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.project__points li::before {
+/* Darkens the sky just enough for white type, and the ground for the fold. */
+.hero::after {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to right, rgba(16, 34, 58, 0.5) 0%, rgba(16, 34, 58, 0) 60%),
+    linear-gradient(
+      to bottom,
+      rgba(16, 34, 58, 0.62) 0%,
+      rgba(16, 34, 58, 0.28) 42%,
+      rgba(16, 34, 58, 0) 62%,
+      rgba(14, 22, 14, 0.28) 100%
+    );
 }
 
-@media (max-width: 640px) {
-  .project {
-    grid-template-columns: 1fr;
-    gap: 10px;
+/* On landscape screens the photo fills the width, so a fixed crop pushes the
+   horizon (57% down the photo) off the bottom of wide monitors. Instead, put
+   the horizon at 86% of the screen height, within the bounds that keep the
+   photo covering the hero. */
+@media (min-aspect-ratio: 1/1) {
+  .hero__photo {
+    object-position: 50% clamp(calc(100svh - 100vw), calc(86svh - 57vw), 0px);
   }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.nav {
+  width: 100%;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 26px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: var(--font-display);
+}
+
+.nav__mark {
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  gap: 28px;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.nav__links a {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+.nav__links a:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.hero__inner {
+  width: 100%;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: clamp(28px, 7vh, 88px) var(--gutter) 64px;
+}
+
+.hero__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.hero__title {
+  margin-top: 18px;
+  max-width: 19ch;
+  font-size: clamp(2.6rem, 5.6vw, 4.7rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-variation-settings: "wdth" 78;
+}
+
+.hero__lede {
+  margin-top: 26px;
+  max-width: 44ch;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 14px rgba(10, 24, 40, 0.45);
+}
+
+.hero__actions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Sections                                                                */
+/* ---------------------------------------------------------------------- */
+
+.section {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: clamp(80px, 11vw, 136px) var(--gutter);
+}
+
+.section + .section {
+  border-top: 1px solid var(--rule);
+}
+
+/* A label column and a value column, divided by thin rules. */
+.facts {
+  margin-top: 34px;
+  border-top: 1px solid var(--rule);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.facts dt {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--straw-ink);
+}
+
+/* ---------------------------------------------------------------------- */
+/* PUSH                                                                    */
+/* ---------------------------------------------------------------------- */
+
+.push {
+  display: grid;
+  gap: 56px;
+}
+
+.push__intro {
+  max-width: 760px;
+}
+
+.push h2 {
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 75;
+}
+
+.push__lede {
+  margin-top: 22px;
+  max-width: 40ch;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+.push__intro .link {
+  display: inline-block;
+  margin-top: 26px;
+}
+
+.push__work {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 40px;
+  margin-top: 24px;
+}
+
+.push__work article {
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.push__work p {
+  margin-top: 10px;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.push__checks {
+  grid-column: 1 / -1;
+  max-width: 62ch;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Other work                                                              */
+/* ---------------------------------------------------------------------- */
+
+.work__list {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+}
+
+.work__list article {
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.work__list h3 {
+  font-size: 1.5rem;
+}
+
+.work__stack {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--straw-ink);
+}
+
+.work__list p + p {
+  margin-top: 14px;
+}
+
+.work__list .work__stack + p {
+  margin-top: 16px;
 }
 
 /* ---------------------------------------------------------------------- */
 /* About                                                                   */
 /* ---------------------------------------------------------------------- */
 
-.about__grid {
+.about {
   display: grid;
-  gap: 32px;
-  max-width: 900px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.about__photo {
+  position: sticky;
+  top: 32px;
+}
+
+.about__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 40% 60%;
+  border-radius: 4px;
+}
+
+.about__photo figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.about__body h2 {
+  max-width: 14ch;
 }
 
 .about__lede {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 400;
-  line-height: 1.45;
-  color: var(--text);
+  margin-top: 26px;
+  font-size: 1.3rem;
+  line-height: 1.5;
 }
 
-.section--about p:not(.about__lede) {
-  color: var(--text-muted);
-  max-width: 680px;
+.about__body p + p {
+  margin-top: 18px;
+  max-width: 60ch;
 }
 
-@media (min-width: 860px) {
-  .about__grid {
-    grid-template-columns: 1fr 1fr;
-  }
+.facts--skills {
+  margin-top: 44px;
 }
 
 /* ---------------------------------------------------------------------- */
-/* Skills                                                                  */
+/* Contact: the valley photo closes the page.                              */
 /* ---------------------------------------------------------------------- */
 
-.skills {
-  display: grid;
-  gap: 32px;
-  grid-template-columns: 1fr;
+.contact {
+  position: relative;
+  min-height: min(88svh, 760px);
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+  isolation: isolate;
+  overflow: hidden;
 }
 
-.skills__group {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px;
-  background: var(--bg-raised);
-  transition: border-color 0.2s ease, background 0.2s ease;
+.contact__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
 }
 
-.skills__group:hover {
-  border-color: var(--accent);
-  background: var(--bg-raised-hover);
-}
-
-.skills__group h3 {
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  font-weight: 500;
-  margin-bottom: 18px;
-}
-
-.skills__group li {
-  padding: 7px 0;
-  color: var(--text-muted);
-  border-top: 1px solid var(--border-soft);
-}
-
-.skills__group li:first-child {
-  border-top: none;
-}
-
-@media (min-width: 700px) {
-  .skills {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* ---------------------------------------------------------------------- */
-/* Contact                                                                 */
-/* ---------------------------------------------------------------------- */
-
-.section--contact {
-  text-align: center;
-  padding-bottom: 140px;
+.contact::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 32, 43, 0) 20%,
+    rgba(20, 32, 43, 0.55) 55%,
+    rgba(20, 32, 43, 0.88) 100%
+  );
 }
 
 .contact__inner {
-  max-width: 620px;
+  width: 100%;
+  max-width: var(--wide);
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
+  padding: 0 var(--gutter) clamp(56px, 9vw, 96px);
 }
 
-.contact__inner h2 {
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
+.contact h2 {
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  font-variation-settings: "wdth" 78;
 }
 
-.contact__lede {
-  color: var(--text-muted);
+.contact p {
+  margin-top: 16px;
+  font-size: 1.15rem;
 }
 
 .contact__actions {
+  margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 12px;
-  margin-top: 12px;
 }
 
 .contact__email {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  display: inline-block;
+  margin-top: 22px;
+  font-family: var(--font-display);
+  text-underline-offset: 4px;
+  opacity: 0.9;
 }
-
-.contact__email:hover {
-  color: var(--accent-text);
-  border-bottom-color: var(--accent);
-}
-
-/* ---------------------------------------------------------------------- */
-/* Footer                                                                  */
-/* ---------------------------------------------------------------------- */
 
 .site-footer {
-  position: relative;
-  z-index: 2;
-  max-width: var(--wide-width);
+  background: var(--night);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+}
+
+.site-footer p {
+  max-width: var(--wide);
   margin: 0 auto;
-  padding: 28px 32px 48px;
-  color: var(--text-faint);
-  font-size: 0.85rem;
+  padding: 22px var(--gutter);
 }
 
 /* ---------------------------------------------------------------------- */
-/* Reveal-on-scroll                                                        */
+/* Responsive                                                              */
 /* ---------------------------------------------------------------------- */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+@media (max-width: 960px) {
+  .push__work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+
+  .about__photo {
+    position: static;
+  }
+
+  .about__photo img {
+    aspect-ratio: 3 / 2;
+  }
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* ---------------------------------------------------------------------- */
-/* Small screens                                                           */
-/* ---------------------------------------------------------------------- */
-
-@media (max-width: 640px) {
-  /* The nav links are a flex row that never wraps, so at phone widths they
-     pushed the document wider than the viewport and clipped every section.
-     Tightening the gap and type lets all four fit without a menu. */
+@media (max-width: 680px) {
   .nav {
-    padding: 14px 20px;
-    gap: 16px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding-top: 20px;
   }
 
   .nav__links {
-    gap: 16px;
+    gap: 18px;
+    font-size: 0.92rem;
   }
 
-  .nav__links a {
-    font-size: 0.82rem;
+  /* Taller than the screen, so the horizon drops below the text. */
+  .hero__photo {
+    inset: 0 0 auto 0;
+    height: 128%;
+    object-position: 46% 0;
   }
 
-  .nav__mark {
-    font-size: 0.85rem;
-    padding: 5px 10px;
+  .push__work,
+  .work__list {
+    grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding: 96px 20px 72px;
-    gap: 48px;
+  .work__list {
+    gap: 44px;
   }
 
-  .section {
-    padding: 72px 20px;
+  .facts > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
-  .section__head {
-    margin-bottom: 40px;
-  }
-
-  .site-footer {
-    padding: 24px 20px 40px;
-  }
-
-  .hero__lede,
-  .about__lede {
-    font-size: 1rem;
-  }
-
-  .hero__actions .btn {
-    flex: 1 1 auto;
-    justify-content: center;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
